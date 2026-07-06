@@ -118,6 +118,17 @@ Software runs on layers. Each layer *hides* the one below it (an abstraction) bu
 
 ---
 
+# ➕ SUPPLEMENTARY — PC Hardware & Assembly
+
+**Why this exists:** The core roadmap teaches computers *conceptually* (transistors → cloud). This practical companion module fills the **build-a-PC / physical-hardware** gaps that the conceptual path intentionally skips. Read any time after Module 1; pairs naturally with Modules 5–7. See folder `03 - PC Hardware and Assembly/`. **Not a replacement for Module 3 (Data Representation)** — it just occupies the free `03` folder slot as an early hardware primer.
+
+- **Learning Objectives:** Identify and choose every physical component (motherboard, CPU, RAM, GPU, storage, PSU, cooling, case); connect peripherals and trace a keypress end-to-end; understand 32/64-bit and x86/ARM; validate a build and monitor real hardware.
+- **Topics:** PC components & compatibility (the "four gates"); peripherals & ports (input/output/external, drivers, interrupts); system architecture (bit-width, ISA, CISC vs RISC, the 4 GB wall); a build-validator + hardware-monitor project.
+- **Lessons:** 01 PC Hardware & Components · 02 Peripherals (I/O & External Devices) · 03 System Architecture (32/64-bit, x86 & ARM) · 04 🛠️ Project — Build a PC Virtually & Monitor Hardware.
+- **Connects back:** makes Module 1's abstract CPU/RAM/IO boxes physical, and sets up the deep dives of Modules 4–8.
+
+---
+
 # MODULE 4 — Digital Logic
 
 **Why this matters for a Software Engineer:** The CPU is built from logic gates. Understanding gates demystifies how "adding" or "branching" is physically possible, and sharpens boolean reasoning you use in code every day.

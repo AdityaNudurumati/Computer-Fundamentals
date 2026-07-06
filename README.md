@@ -22,6 +22,7 @@ The full 21-module plan lives in the **[ROADMAP](./ROADMAP.md)**. Folders create
 | 1 — Computer Fundamentals | [Computer Fundamentals](./01%20-%20Computer%20Fundamentals/) | 🟢 Done (1 lesson) |
 | 2 — Binary Understanding | [Understanding Binary](./02%20-%20Understanding%20Binary/) | 🟢 Done (7 lessons) |
 | 3 — Data Representation | covered within Understanding Binary (lessons 04–06) | 🟢 Done |
+| ➕ PC Hardware & Assembly *(supplementary)* | [PC Hardware and Assembly](./03%20-%20PC%20Hardware%20and%20Assembly/) | 🟢 Done (3 lessons + project) — physical parts, peripherals, 32/64-bit & x86/ARM, build+monitor lab |
 | 4 — Digital Logic | [Digital Logic](./04%20-%20Digital%20Logic/) | 🟢 Done (1 lesson) |
 | 5 — Computer Architecture | [Computer Architecture](./05%20-%20Computer%20Architecture/) | 🟢 Done (1 lesson) |
 | 6 — CPU Internals | [CPU Internals](./06%20-%20CPU%20Internals/) | 🟢 Done (1 lesson) |
