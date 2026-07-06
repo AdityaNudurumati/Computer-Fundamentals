@@ -460,7 +460,7 @@ You now know *what* a computer is and *that* it stores everything — instructio
 
 > *"What kind of numbers? How does a machine physically hold a number at all, when all it has is electricity?"*
 
-That is exactly **Module 2 — Binary Understanding** (your `Understanding Binary/` folder, already built). There you'll learn that those "numbers" are **binary** (0s and 1s = voltage low/high), why two states beat ten, and how *every* value — text, images, decimals, and the instructions themselves — is encoded in bits.
+That is exactly **Module 2 — Binary Understanding** (your `02 - Understanding Binary/` folder, already built). There you'll learn that those "numbers" are **binary** (0s and 1s = voltage low/high), why two states beat ten, and how *every* value — text, images, decimals, and the instructions themselves — is encoded in bits.
 
 After Binary, **Module 3 (Data Representation)** shows how text/media become bits, then **Module 4 (Digital Logic)** reveals how the physical switches that hold and compute those bits are built — and suddenly the "CPU" and "ALU" boxes in this lesson's diagrams open up into real circuits.
 

@@ -19,11 +19,29 @@ The full 21-module plan lives in the **[ROADMAP](./ROADMAP.md)**. Folders create
 
 | Module | Folder | Status |
 |--------|--------|--------|
-| 1 — Computer Fundamentals | [Computer Fundamentals](./Computer%20Fundamentals/) | 🟢 Done (1 lesson) |
-| 2 — Binary Understanding | [Understanding Binary](./Understanding%20Binary/) | 🟢 Done (7 lessons) |
+| 1 — Computer Fundamentals | [Computer Fundamentals](./01%20-%20Computer%20Fundamentals/) | 🟢 Done (1 lesson) |
+| 2 — Binary Understanding | [Understanding Binary](./02%20-%20Understanding%20Binary/) | 🟢 Done (7 lessons) |
 | 3 — Data Representation | covered within Understanding Binary (lessons 04–06) | 🟢 Done |
-| 4 — Digital Logic | *next up* | ⚪ Planned |
-| 5–21 | see [ROADMAP.md](./ROADMAP.md) | ⚪ Planned |
+| 4 — Digital Logic | [Digital Logic](./04%20-%20Digital%20Logic/) | 🟢 Done (1 lesson) |
+| 5 — Computer Architecture | [Computer Architecture](./05%20-%20Computer%20Architecture/) | 🟢 Done (1 lesson) |
+| 6 — CPU Internals | [CPU Internals](./06%20-%20CPU%20Internals/) | 🟢 Done (1 lesson) |
+| 7 — Memory Hierarchy | [Memory Hierarchy](./07%20-%20Memory%20Hierarchy/) | 🟢 Done (1 lesson) — **completes the Hardware layer** |
+| 8 — Operating Systems | [Operating Systems](./08%20-%20Operating%20Systems/) | 🟢 Done (1 lesson) |
+| 9 — Processes and Threads | [Processes and Threads](./09%20-%20Processes%20and%20Threads/) | 🟢 Done (1 lesson) |
+| 10 — File Systems | [File Systems](./10%20-%20File%20Systems/) | 🟢 Done (1 lesson) — **completes System Software layer** |
+| 11 — Compilers | [Compilers](./11%20-%20Compilers/) | 🟢 Done (1 lesson) |
+| 12 — Interpreters | [Interpreters](./12%20-%20Interpreters/) | 🟢 Done (1 lesson) |
+| 13 — Programming Languages | [Programming Languages](./13%20-%20Programming%20Languages/) | 🟢 Done (1 lesson) — **completes core Language layer** |
+| 14 — Networking | [Networking](./14%20-%20Networking/) | 🟢 Done (1 lesson) |
+| 15 — Databases | [Databases](./15%20-%20Databases/) | 🟢 Done (1 lesson) |
+| 16 — Algorithms | [Algorithms](./16%20-%20Algorithms/) | 🟢 Done (1 lesson) |
+| 17 — Data Structures | [Data Structures](./17%20-%20Data%20Structures/) | 🟢 Done (1 lesson) |
+| 18 — System Design | [System Design](./18%20-%20System%20Design/) | 🟢 Done (1 lesson) |
+| 19 — Distributed Systems | [Distributed Systems](./19%20-%20Distributed%20Systems/) | 🟢 Done (1 lesson) |
+| 20 — Security | [Security](./20%20-%20Security/) | 🟢 Done (1 lesson) |
+| 21 — Cloud Fundamentals | [Cloud Fundamentals](./21%20-%20Cloud%20Fundamentals/) | 🟢 Done (1 lesson) — **completes the roadmap** |
+
+> 🎉 **ALL 21 MODULES COMPLETE.** The full journey from transistors to large-scale cloud systems is written. See [ROADMAP.md](./ROADMAP.md) for the map and suggested next steps (build the hands-on projects, do a second pass on the hardware modules, practice interviews).
 
 ## How Each Topic Is Structured (17 Sections)
 

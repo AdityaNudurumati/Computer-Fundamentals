@@ -526,9 +526,9 @@ print(-5)    # -5
 
 The natural next layer is **hardware itself** — opening the machine to study the CPU, memory chips, buses, clock, and I/O devices in physical depth.
 
-**Next folder: [Computer Hardware](../../Computer%20Hardware/)** — where the abstract "CPU, RAM, registers, cache, bus" you've met here become concrete physical components you can reason about in detail.
+**Next folder: [Digital Logic](../04%20-%20Digital%20Logic/)** — where the abstract "CPU, RAM, registers, cache, bus" you've met here become concrete circuits (gates → adders → ALU → flip-flops). (Then **Computer Architecture** and **CPU Internals** open up the processor itself.)
 
-After Hardware comes **Operating Systems**, then **Process Management**, then **Threads & Concurrency** — and notice how Step 7 of this lesson (the OS loading programs and scheduling the CPU) is *exactly* the door into those topics. Everything connects. You built the foundation stone; now you climb. 🧗
+After the hardware layer comes **Operating Systems**, then **Processes & Threads** — and notice how Step 7 of this lesson (the OS loading programs and scheduling the CPU) is *exactly* the door into those topics. Everything connects. You built the foundation stone; now you climb. 🧗
 
 > **The through-line, complete:** Binary (what data *is*) → **you are here, having just linked it to** → Hardware (where data *lives*) → OS (who *controls* it) → Processes & Threads (how programs *use* it).
 

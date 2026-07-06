@@ -35,27 +35,29 @@ Software runs on layers. Each layer *hides* the one below it (an abstraction) bu
 
 | # | Module | Layer | Status |
 |---|--------|-------|--------|
-| 1 | [Computer Fundamentals](#module-1--computer-fundamentals) | Physical | 🟢 **Done** — see `Computer Fundamentals/` |
-| 2 | [Binary Understanding](#module-2--binary-understanding) | Physical | 🟢 **Done** — see `Understanding Binary/` |
+| 1 | [Computer Fundamentals](#module-1--computer-fundamentals) | Physical | 🟢 **Done** — see `01 - Computer Fundamentals/` |
+| 2 | [Binary Understanding](#module-2--binary-understanding) | Physical | 🟢 **Done** — see `02 - Understanding Binary/` |
 | 3 | [Data Representation](#module-3--data-representation) | Physical | 🟢 Covered in Binary lessons 04–06 |
-| 4 | [Digital Logic](#module-4--digital-logic) | Logic | ⚪ Planned |
-| 5 | [Computer Architecture](#module-5--computer-architecture) | Hardware | ⚪ Planned |
-| 6 | [CPU Internals](#module-6--cpu-internals) | Hardware | ⚪ Planned |
-| 7 | [Memory Hierarchy](#module-7--memory-hierarchy) | Hardware | ⚪ Planned |
-| 8 | [Operating Systems](#module-8--operating-systems) | System SW | ⚪ Planned |
-| 9 | [Processes and Threads](#module-9--processes-and-threads) | System SW | ⚪ Planned |
-| 10 | [File Systems](#module-10--file-systems) | System SW | ⚪ Planned |
-| 11 | [Compilers](#module-11--compilers) | Language | ⚪ Planned |
-| 12 | [Interpreters](#module-12--interpreters) | Language | ⚪ Planned |
-| 13 | [Programming Languages](#module-13--programming-languages) | Language | ⚪ Planned |
-| 14 | [Networking](#module-14--networking) | Application | ⚪ Planned |
-| 15 | [Databases](#module-15--databases) | Application | ⚪ Planned |
-| 16 | [Algorithms](#module-16--algorithms) | Language | ⚪ Planned |
-| 17 | [Data Structures](#module-17--data-structures) | Language | ⚪ Planned |
-| 18 | [System Design](#module-18--system-design) | Systems | ⚪ Planned |
-| 19 | [Distributed Systems](#module-19--distributed-systems) | Systems | ⚪ Planned |
-| 20 | [Security](#module-20--security) | Cross-cutting | ⚪ Planned |
-| 21 | [Cloud Fundamentals](#module-21--cloud-fundamentals) | Systems | ⚪ Planned |
+| 4 | [Digital Logic](#module-4--digital-logic) | Logic | 🟢 **Done** — see `04 - Digital Logic/` |
+| 5 | [Computer Architecture](#module-5--computer-architecture) | Hardware | 🟢 **Done** — see `05 - Computer Architecture/` |
+| 6 | [CPU Internals](#module-6--cpu-internals) | Hardware | 🟢 **Done** — see `06 - CPU Internals/` |
+| 7 | [Memory Hierarchy](#module-7--memory-hierarchy) | Hardware | 🟢 **Done** — see `07 - Memory Hierarchy/` |
+| 8 | [Operating Systems](#module-8--operating-systems) | System SW | 🟢 **Done** — see `08 - Operating Systems/` |
+| 9 | [Processes and Threads](#module-9--processes-and-threads) | System SW | 🟢 **Done** — see `09 - Processes and Threads/` |
+| 10 | [File Systems](#module-10--file-systems) | System SW | 🟢 **Done** — see `10 - File Systems/` |
+| 11 | [Compilers](#module-11--compilers) | Language | 🟢 **Done** — see `11 - Compilers/` |
+| 12 | [Interpreters](#module-12--interpreters) | Language | 🟢 **Done** — see `12 - Interpreters/` |
+| 13 | [Programming Languages](#module-13--programming-languages) | Language | 🟢 **Done** — see `13 - Programming Languages/` |
+| 14 | [Networking](#module-14--networking) | Application | 🟢 **Done** — see `14 - Networking/` |
+| 15 | [Databases](#module-15--databases) | Application | 🟢 **Done** — see `15 - Databases/` |
+| 16 | [Algorithms](#module-16--algorithms) | Language | 🟢 **Done** — see `16 - Algorithms/` |
+| 17 | [Data Structures](#module-17--data-structures) | Language | 🟢 **Done** — see `17 - Data Structures/` |
+| 18 | [System Design](#module-18--system-design) | Systems | 🟢 **Done** — see `18 - System Design/` |
+| 19 | [Distributed Systems](#module-19--distributed-systems) | Systems | 🟢 **Done** — see `19 - Distributed Systems/` |
+| 20 | [Security](#module-20--security) | Cross-cutting | 🟢 **Done** — see `20 - Security/` |
+| 21 | [Cloud Fundamentals](#module-21--cloud-fundamentals) | Systems | 🟢 **Done** — see `21 - Cloud Fundamentals/` |
+
+> ✅ **ALL 21 MODULES COMPLETE** — the full transistor-to-planet-scale journey is written.
 
 ---
 
@@ -80,12 +82,12 @@ Software runs on layers. Each layer *hides* the one below it (an abstraction) bu
 
 # MODULE 2 — Binary Understanding
 
-**Why this matters for a Software Engineer:** Every value, bug, overflow, and encoding issue is ultimately binary. This is the literal language of the machine. ✅ **Already built in detail** in the `Understanding Binary/` folder (7 lessons).
+**Why this matters for a Software Engineer:** Every value, bug, overflow, and encoding issue is ultimately binary. This is the literal language of the machine. ✅ **Already built in detail** in the `02 - Understanding Binary/` folder (7 lessons).
 
 - **Learning Objectives:** Fluently read/convert binary, understand bits/bytes, and internalize "bits are neutral; meaning is imposed."
 - **Prerequisites:** Module 1.
 - **Topics:** Why binary; bits/bytes/nibbles/words; number systems (binary/octal/hex); conversions; binary arithmetic; signed numbers.
-- **Subtopics:** Place value; two's complement; sign bit; overflow/underflow; bitwise operations. *(See `Understanding Binary/` lessons 01–03, 07.)*
+- **Subtopics:** Place value; two's complement; sign bit; overflow/underflow; bitwise operations. *(See `02 - Understanding Binary/` lessons 01–03, 07.)*
 - **Internal Computer Concepts:** Voltage → bits; transistors as switches; the ALU adding bits; flags (carry/overflow).
 - **Programming Concepts:** `bin/hex/oct`, bitwise operators, integer widths, why Python ints never overflow but C ints do.
 - **Practice Exercises:** All conversion drills in lessons 02–03; the bit-toolkit exercises in lesson 07.
@@ -99,7 +101,7 @@ Software runs on layers. Each layer *hides* the one below it (an abstraction) bu
 
 # MODULE 3 — Data Representation
 
-**Why this matters for a Software Engineer:** Encoding bugs (mojibake, float rounding, off-by-one in image buffers) are everywhere. Knowing how data is stored prevents whole classes of bugs. ✅ **Largely covered** in `Understanding Binary/` lessons 04–06.
+**Why this matters for a Software Engineer:** Encoding bugs (mojibake, float rounding, off-by-one in image buffers) are everywhere. Knowing how data is stored prevents whole classes of bugs. ✅ **Largely covered** in `02 - Understanding Binary/` lessons 04–06.
 
 - **Learning Objectives:** Represent text, real numbers, and media in binary; understand encodings and their tradeoffs.
 - **Prerequisites:** Module 2.
