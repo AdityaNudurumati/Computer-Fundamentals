@@ -80,6 +80,22 @@ In the 1940s, mathematician **John von Neumann** described the architecture near
                        └────────────────┘    until loaded into RAM to run
 ```
 
+### How to read this diagram
+
+The *layout itself* encodes meaning — nothing is placed randomly. Reading it top to bottom:
+
+- **The big box at the top is the CPU**, and it holds **two inner compartments** on purpose — to show the CPU is a *team of two*: the **Control Unit** ("decides what to do next" — the manager) and the **ALU** ("does the actual math & logic" — the calculator).
+- **The side arrows are I/O.** The left arrow points **IN** (data from the world: keyboard, mouse, network); the right arrow points **OUT** (results to the world: screen, speaker, network). They point toward/away from the CPU because the CPU processes everything. *"Network" appears on both sides* because it is both input and output.
+- **The two vertical lines in the middle are the BUS** — literally bundles of wires. Everything the CPU needs (instructions, data) travels up and down these wires between the CPU and RAM. Think of the bus as the *roads* between buildings.
+- **The middle box is MEMORY (RAM)**, and its note — *"holds BOTH program & data"* — is the most important idea in the picture: instructions and data live **together, in the same numbered cells, both as numbers.** That is the **stored-program idea**. RAM sits *directly under* the CPU on the fast bus because the CPU reaches into it constantly.
+- **The bottom box is STORAGE (disk)**, placed *one step farther* from the CPU on purpose: it is slower and farther from the action. Notice it connects to **RAM, not directly to the CPU** — programs are first copied **disk → RAM**, and *then* the CPU runs them.
+
+> **The layout is a speed/distance hierarchy:** CPU (instant, top) → RAM (close & fast, but volatile) → Storage (far & slow, but permanent). **Closer to the CPU = faster and smaller; farther = slower and bigger.** This single visual idea grows into the full *memory hierarchy* in Module 7.
+
+> **The whole diagram in one flow:** programs sit in **storage** → get loaded **up into RAM** → the **CPU** (Control Unit directing, ALU calculating) reaches into RAM over the **bus** to fetch instructions and data → **input** arrows feed it, **output** arrows deliver the results.
+
+Now, each unit in detail:
+
 - **CPU (Central Processing Unit)** — the "brain." Splits into:
   - **Control Unit:** fetches instructions and directs everything (the cook reading cards).
   - **ALU (Arithmetic Logic Unit):** performs math (add, subtract) and logic (compare, AND/OR).
@@ -88,11 +104,329 @@ In the 1940s, mathematician **John von Neumann** described the architecture near
 - **Input/Output (I/O):** how the computer talks to the outside world.
 - **Bus:** bundles of wires carrying bits between these parts.
 
+### Think of the four units by their *job*, not their name
+
+The fastest way to remember them is to ask "what does each one *do*?":
+
+| Unit | Its one job | Everyday part |
+|------|-------------|---------------|
+| **CPU** | *Does the work* — follows instructions | the processor chip |
+| **Memory (RAM)** | *Holds what's being worked on right now* | RAM sticks |
+| **Storage** | *Keeps things permanently* | SSD / hard drive |
+| **I/O** | *Talks to the outside world* | keyboard, screen |
+
+And the CPU itself has **two halves** (the part most beginners miss):
+- **Control Unit** = the *manager* — reads the next instruction and directs everyone. It doesn't do math; it *decides*.
+- **ALU** = the *calculator* — does the actual adding, subtracting, and comparing.
+
+> **Kitchen analogy (from Section 2):** the Control Unit is the cook *reading the recipe card and choosing the next step*; the ALU is the cook's *hands actually chopping and mixing*.
+
 > **New word — "volatile":** Volatile memory *forgets* everything when power is cut (RAM). Non-volatile memory *remembers* (SSD, hard drive). This is why unsaved work vanishes in a power cut — it was only in volatile RAM.
+
+### RAM vs Storage — the single most important distinction here
+
+These two are constantly confused, so pin them down side by side:
+
+| | **RAM (Memory)** | **Storage (Disk/SSD)** |
+|---|---|---|
+| Speed | Fast | Slow |
+| Size | Smaller (GBs) | Huge (TBs) |
+| Keeps data when power off? | ❌ **No** (volatile) | ✅ **Yes** (non-volatile) |
+| Role | Working space *right now* | Permanent home |
+
+> **Why have both instead of one big fast memory?** Because fast memory is expensive and small; cheap memory is slow and huge. So computers use **both** — a tradeoff you'll meet again as the *memory hierarchy* in Module 7.
 
 ### The heartbeat: the clock
 
 The CPU is driven by a **clock** — an electronic pulse that ticks billions of times per second (measured in **GHz**, gigahertz; 3 GHz ≈ 3 billion ticks/second). On each tick, the CPU makes a little progress. The clock keeps all parts marching in step, like a drummer setting the pace for the kitchen.
+
+> More GHz = more ticks per second = *potentially* faster — but (as you'll see later) clock speed is only *one* factor in real-world speed.
+
+### So what *exactly* is a "tick"?
+
+A **tick** (its real name is a **clock cycle**) is one pulse of an electrical signal that swings between low and high voltage, over and over, forever while the computer is on:
+
+```
+   voltage
+   HIGH  ┌───┐   ┌───┐   ┌───┐   ┌───┐
+         │   │   │   │   │   │   │   │
+   LOW ──┘   └───┘   └───┘   └───┘   └──  → time
+         └─1─┘   └─1─┘   └─1─┘   └─1─┘
+          tick    tick    tick    tick
+```
+
+- Each full **low→high→low** wave is **one tick / one clock cycle**.
+- A tiny quartz crystal + circuitry generates this beat at a fixed rate. At **3 GHz**, that wave repeats **3 billion times per second** — one tick lasts about **0.33 nanoseconds** (a third of a *billionth* of a second).
+- **On the rising edge of each tick, the CPU is allowed to "commit" one tiny step** — latch a new value into a register, move data one stage forward, etc. Between ticks, signals are settling; the tick is the moment everything locks in *together*.
+
+> **Key point:** a tick is not "an instruction." It's the smallest *beat of time* the hardware recognizes. One instruction may take one tick, or several ticks, depending on how complex it is.
+
+### For programmers: one line of code → many ticks
+
+Here's the part that builds real intuition. A single line of your code is **not** one tick — it's broken into small **machine instructions**, and each of those costs one or more ticks.
+
+Take this harmless line:
+
+```python
+total = a + b
+```
+
+The CPU can't do that in one move. It becomes something like:
+
+```
+tick(s) → LOAD  a   from memory into a register
+tick(s) → LOAD  b   from memory into a register
+tick(s) → ADD   the two registers together
+tick(s) → STORE the result back into 'total'
+```
+
+So one readable line becomes *several* machine steps, each paced by the clock. This is why the clock is best understood as a **budget**:
+
+| Operation | Rough cost | Why |
+|---|---|---|
+| Add two numbers already in the CPU | ~1 tick | the ALU is right there |
+| Read a value from **RAM** | ~hundreds of ticks | RAM is far away (see the diagram) |
+| Read from **disk/SSD** | ~millions of ticks | storage is farther and slower still |
+| Wait on the **network** | *billions* of ticks | the data is on another machine |
+
+> **This is the seed of all performance intuition.** When experienced programmers say "don't query the database inside a loop" or "cache that result," they mean: *don't spend millions of ticks when ten would do.* The clock is the unit those costs are measured in.
+
+### How fast does the clock tick? (Hz → GHz)
+
+"Ticks per second" has a unit: **Hertz (Hz)**. Build it up:
+
+```
+        1 tick / second        =  1 Hz
+    1,000 ticks / second       =  1 KHz   (kilohertz)
+1,000,000 ticks / second       =  1 MHz   (megahertz)
+1,000,000,000 ticks / second   =  1 GHz   (gigahertz)
+```
+
+A modern CPU around **3.5 GHz** ticks **3,500,000,000 times per second** — that's 3.5 billion *opportunities per second* for the CPU to advance one step.
+
+### Does one clock cycle = one instruction? (No — and this matters)
+
+A very common misconception. One instruction usually takes **several** cycles, and *different* CPUs need different numbers of cycles for the *same* work. This is measured as **CPI — Cycles Per Instruction**. Compare two CPUs:
+
+| | **CPU A** | **CPU B** |
+|---|---|---|
+| Clock speed | 5 GHz (faster!) | 3 GHz (slower) |
+| Cycles per instruction (CPI) | 5 | 2 |
+| Time per instruction | 5 ÷ 5,000,000,000 = **1.00 ns** | 2 ÷ 3,000,000,000 = **0.67 ns** |
+
+**CPU B wins despite the lower clock speed** — because it does more useful work per cycle (lower CPI). This is *why you can't judge a CPU by GHz alone.*
+
+> **Stairs analogy:** each **cycle is one stair step**; finishing an **instruction is reaching the floor above**. Some instructions are 2 steps up, some 5, some 20 — so "steps per second" (GHz) isn't the whole story; how many steps each floor takes (CPI) matters just as much.
+
+### Two things beginners mix up: *instruction* vs *clock cycle*
+
+Keep these strictly separate — it's one of the most clarifying distinctions in all of computing:
+
+```
+   INSTRUCTION  =  WHAT the CPU is asked to do   ("add these two numbers")
+   CLOCK CYCLE  =  HOW LONG a given CPU takes     (how many ticks to actually do it)
+```
+
+**Two levels of breakdown for one line of code.** Your `c = a + b` becomes several *instructions*, and each *instruction* takes several *cycles*:
+
+```
+   c = a + b;                    ← one line of source code
+        │  (compiler translates to instructions)
+        ▼
+   LOAD  R1, a                   ← INSTRUCTIONS (the WHAT)
+   LOAD  R2, b
+   ADD   R3, R1, R2
+   STORE R3, c
+        │  (each instruction takes CYCLES — the HOW LONG)
+        ▼
+   ADD R3, R1, R2  →  cycle 1: read R1 · cycle 2: read R2 · cycle 3: ALU adds · cycle 4: write R3
+```
+
+### Why the *same* work needs different cycles on different CPUs — ISA vs microarchitecture
+
+This answers the natural question: *"for the same task, shouldn't every CPU run the same instructions?"* **Sometimes yes, sometimes no** — because there are two independent layers:
+
+- **ISA (Instruction Set Architecture)** = the *language* of instructions a CPU understands (x86, ARM). Decides *which instructions* the compiler emits.
+- **Microarchitecture (µarch)** = the *internal design* that actually executes those instructions. Decides *how many cycles* each one takes.
+
+**Case 1 — same ISA, different microarchitecture** (e.g. an old vs new Intel x86 chip): the compiler emits the *identical* instructions (`LOAD/LOAD/ADD/STORE`), but the newer chip's better internals finish an `ADD` in fewer cycles.
+
+```
+   Same instruction:  ADD R3, R1, R2
+      old µarch → 4 cycles          new µarch → 1 cycle (or reads both operands at once)
+   Same job, same instructions — different hardware, different cycle count.
+```
+
+**Case 2 — different ISA** (x86 vs ARM): the compiler emits *different instructions* for the same `a + b`, because the two CPUs literally speak different languages.
+
+```
+   x86:  [ instr A ] [ instr B ] [ instr C ]        ARM:  [ instr X ] [ instr Y ]
+   Same program, different machine instructions entirely.
+```
+
+> **One analogy to remember it by:** driving **100 km** is the *instruction* (the work — fixed). The **time it takes** is the *cycles* — and it depends on the **car** (the microarchitecture). A faster car covers the same 100 km in less time; a faster CPU finishes the same `ADD` in fewer cycles.
+
+> **Why this distinction is a big deal:** *ISA = what the CPU understands; microarchitecture = how it executes.* Once this clicks, the advanced CPU topics — **pipelining, caches, superscalar, out-of-order execution** (Modules 5–6) — are all just *microarchitecture tricks to lower CPI without changing the ISA*. (The x86-vs-ARM side of this is explored in the PC Hardware module, Lesson 03.)
+
+### The one formula that ties it together
+
+```
+                    Instructions  ×  CPI
+   CPU Time  =  ─────────────────────────────
+                      Clock Frequency
+```
+
+- **Instructions** — how many machine instructions your program runs (your *algorithm* — Module 16).
+- **CPI** — average cycles each instruction needs (the *CPU's design* + memory waits — Modules 6–7).
+- **Clock Frequency** — cycles per second (the *hardware's pace*).
+
+> **The headline:** performance depends on **all three**, not just clock speed. A faster GHz shrinks only the bottom; a smarter algorithm shrinks *Instructions*; a better CPU/memory design shrinks *CPI*. This single equation is the backbone of computer-architecture performance (Module 5).
+
+### Key clock terms (quick reference)
+
+| Term | Meaning |
+|---|---|
+| **Clock** | Electronic signal that keeps all CPU operations synchronized |
+| **Clock cycle** | One complete tick of the clock (0 → 1 → 0); one unit of hardware time |
+| **Clock frequency** | Number of clock cycles per second (Hz / MHz / GHz) |
+| **Clock speed** | Another name for clock frequency |
+| **Instruction** | One command for the CPU (e.g. `add`, `load`, `store`) |
+| **CPI** | Cycles Per Instruction — average cycles needed to finish one instruction |
+
+### Why the clock has to exist (the real job)
+
+Inside the CPU, many things happen at once — fetching, decoding, calculating, moving data. They must stay **synchronized**, or one part would read another part's *half-finished* result and produce garbage. The clock is the **shared beat** that makes every part move together, cleanly:
+
+```
+   tick ─┐        tick ─┐        tick ─┐
+         ▼              ▼              ▼
+    all parts      all parts      all parts
+    commit step    commit step    commit step   ← in lockstep, no half-states
+```
+
+Without a common clock, the pieces would drift out of sync — like threads reading a variable while it's mid-update. The clock is what prevents that at the hardware level.
+
+### Putting the internals together
+
+Here's the complete loop the clock is driving, tying every part of Section 3 together:
+
+```
+   CLOCK ticks ──▶ CONTROL UNIT fetches next instruction from RAM (over the BUS)
+        │                     │
+        │                     ▼
+        │          CONTROL UNIT decodes it (what does this instruction mean?)
+        │                     │
+        │                     ▼
+        │          ALU executes it (add / compare / etc.)
+        │                     │
+        │                     ▼
+        │          result stored back to a register or RAM (over the BUS)
+        └──────────────────── repeat, billions of times per second ───────────┘
+```
+
+Every box moves forward **only when the clock ticks**, so the whole machine advances as one synchronized unit. (This fetch → decode → execute loop is Section 4 and Module 5 — the clock is what *powers* it.)
+
+> **The trap to avoid:** "Higher GHz = faster program" is only *partly* true. Real speed depends on **clock speed** (ticks/sec) **+ number of cores** (parallel work) **+ memory/cache speed** (how many ticks you waste waiting) **+ your algorithm** (how many ticks the work even needs). The clock sets the *pace*; how many ticks your code *needs* is mostly up to you.
+
+### 🔬 Deeper dive (electronics-level) — how the clock *really* works
+
+*(Optional. This section assumes some digital-electronics background; skip it if you're a first-time reader.)*
+
+**1. Where the pulse comes from — crystal + PLL.** The raw beat starts at a **quartz crystal oscillator** (piezoelectric resonator, typically tens of MHz, very stable). That base frequency is fed to an on-die **PLL (phase-locked loop)** that *multiplies* it up to the GHz core frequency:
+
+```
+   crystal (e.g. 100 MHz base clock)  ──▶  PLL  ×N  ──▶  core clock (e.g. 3.6 GHz)
+                                              (N = the "multiplier" in BIOS/overclocking)
+```
+
+This is also why modern CPUs can change speed on the fly (DVFS) — they just change the PLL multiplier and core voltage.
+
+**2. The CPU is one giant synchronous sequential circuit.** State is held in **edge-triggered D flip-flops** (registers, pipeline latches). On each rising clock edge, every flip-flop samples its D input simultaneously; between edges, **combinational logic** (the ALU, decoders, muxes) computes the *next* state from the current one. The clock is the global signal that says "sample now."
+
+**3. Anatomy of one clock cycle.** A **clock cycle** is one full period `T` of the square-wave clock. We usually treat one edge (say the rising edge) as the *sampling instant*; the rest of the period is settling time:
+
+```
+        │←──────── T = 1/f (one cycle) ────────→│
+   HIGH ┌──────────┐          ┌──────────┐
+        │          │          │          │
+   LOW ─┘          └──────────┘          └───  → t
+        ↑ rising    ↑ falling             (T = 1 ns @ 1 GHz; ~333 ps @ 3 GHz)
+          edge        edge                 (duty cycle ≈ 50%)
+```
+
+Within *one* cycle, data must **launch → propagate → be captured** between two flip-flops:
+
+```
+   rising edge (n)                                    rising edge (n+1)
+        │                                                    │
+        ├─ t_cq ─┐                                           │
+        │  FF1 launches Q                                    │
+        │        ├────── t_comb (logic delay) ──────┐        │
+        │        │                                  ├ t_setup┤
+        │        │                        data stable before edge
+        │←──────────────────────  T  ───────────────────────→│
+```
+
+**Setup constraint (max-delay / the critical path — this sets `f_max`):**
+```
+   T  ≥  t_cq  +  t_comb(max)  +  t_setup  +  t_skew        →   f_max = 1 / T
+```
+**Hold constraint (min-delay — independent of `T`):**
+```
+   t_cq  +  t_comb(min)  ≥  t_hold  +  t_skew
+```
+
+Reading these the way a chip designer does:
+- **Setup violation** = a path is *too slow* → fix by **lowering the frequency** (raise `T`). This is literally what happens when a CPU throttles or an overclock fails to boot.
+- **Hold violation** = a path is *too fast* → **cannot** be fixed by frequency; you must add buffer delay. Hold failures are silent and nasty.
+- Violating either window near the edge drives the flip-flop into **metastability** — the output lingers in the forbidden region for an unbounded time (bounded only statistically by an exponential-MTBF), risking a corrupted capture downstream.
+- **`f_max` is set by the single longest combinational path** (the critical path), never the average — one slow ripple-carry adder caps the entire clock.
+
+This is exactly *why pipelining exists* (Module 6): break one long combinational path into shorter stages separated by registers, so each stage fits in a smaller `T` → higher clock rate.
+
+> **Cycles ≠ instructions — CPI.** One operation isn't necessarily one cycle. A register-to-register add may be **1 cycle**, an integer multiply **several**, and a cache miss to DRAM **hundreds**. Real latency in seconds = `cycles × T`, so **CPI (cycles per instruction)** and `T` together determine performance — the foundation of the classic `time = instructions × CPI × T` equation you'll meet in Module 5.
+
+**4. Clock distribution — skew and jitter.** That single edge must reach *millions* of flip-flops across the die at nearly the same instant, so the clock is routed through a balanced **clock tree / H-tree** with buffers. Residual mismatch = **skew** (spatial) and **jitter** (cycle-to-cycle temporal noise); both eat into the timing budget above. The clock network is one of the largest dynamic-power consumers on the chip.
+
+**5. Why GHz stopped climbing — the power wall.** Dynamic switching power is:
+
+```
+   P_dynamic  =  α · C · V² · f          (α = activity factor, C = switched capacitance)
+```
+
+Power scales **linearly with frequency `f`** and **quadratically with voltage `V`** — and pushing `f` higher usually needs higher `V`, so power rises roughly with `f³`. Around ~2005, **Dennard scaling broke down**: transistors kept shrinking but voltage stopped dropping proportionally, so power density (heat per mm²) hit a wall (~100+ W/cm²). Clocks plateaued near 3–5 GHz — you physically can't remove the heat fast enough (this is *why cooling matters*, and it's covered in the PC Hardware module).
+
+> **The consequence that shaped all modern computing:** since we couldn't keep raising `f`, the industry spent the transistor budget on **more cores** instead of faster ones. That single physics limit (`P ∝ V²f`) is *the* reason concurrency and parallelism (Module 9) went from niche to mandatory — and why "faster GHz" gave way to "more cores." The clock's ceiling is set by thermodynamics, not ambition.
+
+### Bridge — what does the CPU actually tick *through*? (a peek at machine code)
+
+*(Optional bridge. This connects the clock to the "instructions are just numbers" idea; the full treatment is Module 5.)*
+
+We keep saying "each tick, the CPU does one tiny step." But a step of *what*? The answer ties this whole section together: the thing the CPU fetches and executes is a **machine instruction — which is itself just a binary number** living in RAM.
+
+Take one made-up instruction, "add the contents of register R1 and R2":
+
+```
+   Instruction:  ADD R1, R2   →   0001   0001   0010
+                                   │      │      └ operand: register R2
+                                   │      └ operand: register R1
+                                   └ opcode: 0001 = "ADD"   (which operation)
+```
+
+Walk it through everything you just learned:
+
+```
+   tick → CONTROL UNIT fetches the number 0001 0001 0010 from RAM (over the bus)
+   tick → CONTROL UNIT decodes it: opcode 0001 means ADD; operands are R1, R2
+   tick → ALU adds the values in R1 and R2, result goes to a register
+          (a simple ADD like this is often ~1 clock cycle total)
+```
+
+> **The punchline (the recurring theme, made concrete):** the *exact same bits* `0001 0001 0010` sitting in a **data** cell would just be the number **274**. Nothing about the bits says "instruction" or "number" — the CPU treats it as an instruction **only because the Program Counter pointed at it during a fetch.** *Bits are neutral; meaning is imposed by how they're used.* That is the stored-program idea from Section 1, now visible at the level of a single tick. **Writing those instruction-numbers directly is "machine code"; giving them human names like `ADD R1, R2` is "assembly" — the real thing is Module 5.**
+
+### Section 3 in one sentence
+
+> A **CPU** (Control Unit that *directs* + ALU that *calculates*) reads a program held in **RAM** (fast but volatile working memory), which was loaded from **storage** (slow but permanent), gets input and produces output through **I/O**, with all parts connected by the **bus** and paced by the **clock**.
 
 ---
 
